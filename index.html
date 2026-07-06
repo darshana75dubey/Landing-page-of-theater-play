@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Riverside Theater — Staff Show Board</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<header class="site-header">
+  <h1>Riverside Theater — Staff Show Board</h1>
+  <nav aria-label="Primary">
+    <ul>
+      <li><a href="#showtimes">Today's Shows</a></li>
+      <li><a href="#reserve">Reserve Seats</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main-content">
+
+  <section class="hero" aria-labelledby="hero-heading">
+    <h2 id="hero-heading">Everything the floor staff needs, on one screen</h2>
+    <p>Check today's showtimes and remaining seats, and log a walk-in reservation — no paper sheets, no spreadsheets.</p>
+  </section>
+
+  <section id="showtimes" aria-labelledby="showtimes-heading">
+    <div class="card">
+      <h2 id="showtimes-heading">Today's Showtimes</h2>
+
+      <div id="loading-indicator" class="loading" role="status" aria-live="polite">
+        <span class="spinner" aria-hidden="true"></span>
+        <span>Loading showtimes…</span>
+      </div>
+
+      <div id="showtimes-content" hidden></div>
+    </div>
+  </section>
+
+  <section id="reserve" aria-labelledby="reserve-heading">
+    <div class="card">
+      <h2 id="reserve-heading">Log a Walk-in Reservation</h2>
+
+      <form id="reservation-form" novalidate>
+        <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
+
+        <div class="form-row">
+          <label for="guest-name">Guest name</label>
+          <input type="text" id="guest-name" name="guestName" autocomplete="name" aria-describedby="guest-name-error" required>
+          <p class="field-error" id="guest-name-error"></p>
+        </div>
+
+        <div class="form-row">
+          <label for="guest-phone">Phone number</label>
+          <input type="tel" id="guest-phone" name="guestPhone" autocomplete="tel" aria-describedby="guest-phone-error" required>
+          <p class="field-error" id="guest-phone-error"></p>
+        </div>
+
+        <div class="form-row">
+          <label for="show-select">Show</label>
+          <select id="show-select" name="show" aria-describedby="show-select-error" required>
+            <option value="">Select a showtime…</option>
+          </select>
+          <p class="field-error" id="show-select-error"></p>
+        </div>
+
+        <div class="form-row">
+          <label for="seat-count">Number of seats</label>
+          <span class="hint" id="seat-count-hint">Between 1 and 8</span>
+          <input type="number" id="seat-count" name="seatCount" min="1" max="8" aria-describedby="seat-count-hint seat-count-error" required>
+          <p class="field-error" id="seat-count-error"></p>
+        </div>
+
+        <button type="submit">Save reservation</button>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  Riverside Theater internal tool · For staff use only
+</footer>
+
+
+<script src="script.js"></script>
+</body>
+</html>
